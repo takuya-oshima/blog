@@ -1,0 +1,67 @@
+---
+import type { Post } from '../lib/posts';
+import FormattedDate from './FormattedDate.astro';
+
+interface Props {
+	posts: Post[];
+}
+
+const { posts } = Astro.props;
+---
+
+{
+	posts.length > 0 ? (
+		<ul class="post-list">
+			{posts.map((post) => (
+				<li>
+					<a href={`/blog/${post.id}/`} class="post-link">
+						<span class="date">
+							<FormattedDate date={post.data.pubDate} />
+						</span>
+						<span class="title">{post.data.title}</span>
+					</a>
+				</li>
+			))}
+		</ul>
+	) : (
+		<p class="empty">記事はまだありません。</p>
+	)
+}
+
+<style>
+	.post-list {
+		border-top: 1px solid var(--color-border);
+	}
+	.post-list li {
+		border-bottom: 1px solid var(--color-border);
+	}
+	.post-link {
+		display: grid;
+		grid-template-columns: 7.5rem 1fr;
+		align-items: baseline;
+		gap: 0.25rem 2rem;
+		padding: 1.5rem 0;
+	}
+	.date {
+		font-family: var(--font-en);
+		font-size: 0.875rem;
+		letter-spacing: 0.1em;
+		color: var(--color-muted);
+	}
+	.title {
+		font-size: 1.0625rem;
+		line-height: 1.8;
+		transition: transform 0.5s var(--ease);
+	}
+	.post-link:hover .title {
+		transform: translateX(0.5rem);
+	}
+	.empty {
+		color: var(--color-muted);
+	}
+	@media (max-width: 720px) {
+		.post-link {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

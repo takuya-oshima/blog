@@ -1,0 +1,72 @@
+---
+interface Props {
+	years: { year: number; count: number }[];
+	current?: number;
+}
+
+const { years, current } = Astro.props;
+---
+
+<ul class="year-archive">
+	{
+		years.map(({ year, count }) => (
+			<li>
+				<a
+					href={`/archive/${year}/`}
+					class:list={['year-link', { current: year === current }]}
+					aria-current={year === current ? 'page' : undefined}
+				>
+					<span class="year">{year}</span>
+					<span class="count">
+						{count} {count === 1 ? 'post' : 'posts'}
+					</span>
+				</a>
+			</li>
+		))
+	}
+</ul>
+
+<style>
+	.year-archive {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
+		padding: 1px 0 0 1px;
+	}
+	.year-archive li {
+		margin: -1px 0 0 -1px;
+		border: 1px solid var(--color-border);
+	}
+	.year-link {
+		display: flex;
+		flex-direction: column;
+		gap: 0.25rem;
+		padding: 1rem 1.25rem;
+		font-family: var(--font-en);
+		line-height: 1.2;
+		transition:
+			color 0.5s var(--ease),
+			background-color 0.5s var(--ease);
+	}
+	.year-link:hover {
+		color: var(--color-text);
+		background-color: var(--color-bg-sub);
+	}
+	.year-link.current {
+		color: var(--color-bg);
+		background-color: var(--color-text);
+	}
+	.year-link.current .count {
+		color: inherit;
+	}
+	.year {
+		font-size: 1.5rem;
+		font-weight: 300;
+		letter-spacing: 0.025em;
+	}
+	.count {
+		font-size: 0.6875rem;
+		letter-spacing: 0.1em;
+		color: var(--color-muted);
+		text-transform: uppercase;
+	}
+</style>
