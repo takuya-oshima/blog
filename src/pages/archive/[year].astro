@@ -1,0 +1,42 @@
+---
+import type { GetStaticPaths } from 'astro';
+import PostList from '../../components/PostList.astro';
+import YearArchive from '../../components/YearArchive.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getSortedPosts, groupPostsByYear, type Post } from '../../lib/posts';
+
+export const getStaticPaths = (async () => {
+	const groups = groupPostsByYear(await getSortedPosts());
+	const years = groups.map(({ year, posts }) => ({ year, count: posts.length }));
+	return groups.map(({ year, posts }) => ({
+		params: { year: String(year) },
+		props: { year, posts, years },
+	}));
+}) satisfies GetStaticPaths;
+
+interface Props {
+	year: number;
+	posts: Post[];
+	years: { year: number; count: number }[];
+}
+
+const { year, posts, years } = Astro.props;
+---
+
+<BaseLayout title={`${year}年の記事`} description={`${year}年に公開した記事の一覧です。`} label="Archive">
+	<section class="section">
+		<h1 class="section-title">
+			{year}
+			<small>{year}年の記事（{posts.length}件）</small>
+		</h1>
+		<PostList posts={posts} />
+	</section>
+
+	<section class="section">
+		<h2 class="section-title">
+			Archive
+			<small>年別アーカイブ</small>
+		</h2>
+		<YearArchive years={years} current={year} />
+	</section>
+</BaseLayout>

@@ -1,0 +1,64 @@
+---
+import BaseHead, { type Props as HeadProps } from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import GoogleTagManager from '../components/GoogleTagManager.astro';
+import Header from '../components/Header.astro';
+
+interface Props extends HeadProps {
+	/** Large vertical label fixed on the left side (wide screens only) */
+	label?: string;
+}
+
+const { label, ...headProps } = Astro.props;
+---
+
+<!doctype html>
+<html lang="ja">
+	<head>
+		<BaseHead {...headProps} />
+		<slot name="head" />
+	</head>
+	<body>
+		<GoogleTagManager position="body" />
+		<Header />
+		{
+			label && (
+				<p class="page-label" aria-hidden="true">
+					{label}
+				</p>
+			)
+		}
+		<main>
+			<slot />
+		</main>
+		<Footer />
+	</body>
+</html>
+
+<style>
+	/* Vertical page label (motif from the portfolio) */
+	.page-label {
+		display: none;
+	}
+	@media (min-width: 1200px) {
+		.page-label {
+			position: fixed;
+			top: 0;
+			bottom: 0;
+			left: -0.75rem;
+			z-index: -1;
+			display: block;
+			margin: 0;
+			writing-mode: vertical-rl;
+			text-align: center;
+			font-family: var(--font-display);
+			font-size: clamp(4.5rem, 7vw, 7.5rem);
+			font-weight: 400;
+			line-height: 1;
+			letter-spacing: 0.025em;
+			text-transform: uppercase;
+			pointer-events: none;
+			user-select: none;
+		}
+	}
+</style>
