@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="404 Not Found" description="お探しのページは見つかりませんでした。" label="404">
+	<section class="section">
+		<h1 class="section-title">
+			Not Found
+			<small>ページが見つかりません</small>
+		</h1>
+		<p class="message">
+			お探しのページは移動または削除されたか、URLが間違っている可能性があります。
+		</p>
+		<a href="/" class="more-link">Back to top</a>
+	</section>
+</BaseLayout>
+
+<style>
+	.message {
+		margin: 0;
+	}
+</style>

@@ -10,26 +10,36 @@ export default defineConfig({
 	integrations: [mdx(), sitemap()],
 	fonts: [
 		{
-			provider: fontProviders.local(),
-			name: 'Atkinson',
-			cssVariable: '--font-atkinson',
+			provider: fontProviders.google(),
+			name: 'Roboto',
+			cssVariable: '--font-roboto',
+			weights: [300, 400, 500],
+			styles: ['normal'],
+			subsets: ['latin'],
 			fallbacks: ['sans-serif'],
+		},
+		{
+			// English display headings (Didot-like). opsz axis gives high contrast at large sizes.
+			provider: fontProviders.google(),
+			name: 'Bodoni Moda',
+			cssVariable: '--font-bodoni',
+			weights: [400],
+			styles: ['normal'],
+			subsets: ['latin'],
+			fallbacks: ['serif'],
 			options: {
-				variants: [
-					{
-						src: ['./src/assets/fonts/atkinson-regular.woff'],
-						weight: 400,
-						style: 'normal',
-						display: 'swap',
-					},
-					{
-						src: ['./src/assets/fonts/atkinson-bold.woff'],
-						weight: 700,
-						style: 'normal',
-						display: 'swap',
-					},
-				],
+				experimental: {
+					variableAxis: { opsz: [[6, 96]] },
+				},
 			},
+		},
+		{
+			provider: fontProviders.google(),
+			name: 'Noto Sans JP',
+			cssVariable: '--font-noto-sans-jp',
+			weights: [400, 500, 700],
+			styles: ['normal'],
+			fallbacks: ['sans-serif'],
 		},
 	],
 });
