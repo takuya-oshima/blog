@@ -6,8 +6,8 @@ export const SITE_DESCRIPTION = '大島卓也の個人のブログです。日�
 
 export const AUTHOR_NAME = 'Takuya Oshima';
 
-/** Google Tag Manager container ID (shared with the portfolio site). Loaded only in production builds. */
-export const GTM_ID = 'GTM-WGVV3GJ';
+/** Google Tag Manager container ID (blog-only container). Loaded only in production builds. */
+export const GTM_ID = 'GTM-TDT8ZRSP';
 export const PORTFOLIO_URL = 'https://takuya-oshima.com/ja/';
 
 export const SOCIAL_LINKS = [
